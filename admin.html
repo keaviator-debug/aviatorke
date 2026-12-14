@@ -7,34 +7,17 @@
 <meta name="theme-color" content="#0b0304">
 <title>AviatorKE — Admin Console</title>
 <style>
-:root{
-  --bg:#0b0304;--panel:#180609;--panel-2:#220a0e;--panel-3:#2b0d12;
-  --line:rgba(255,92,92,.16);--line-strong:rgba(255,92,92,.34);
-  --red:#e11d2a;--red-2:#ff3b46;--red-3:#ff6b73;--red-dark:#8c0f18;--red-deep:#4d070d;
-  --gold:#ffc23c;--gold-2:#ffd97a;--green:#20d16a;--green-2:#4bf08f;
-  --text:#f8ecee;--muted:#bb9a9e;--muted-2:#8d7175;
-  --radius:16px;--radius-sm:10px;
-  --shadow:0 20px 50px rgba(0,0,0,.6);--shadow-red:0 16px 40px rgba(225,29,42,.28);
-  --font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
-  --mono:Consolas,ui-monospace,monospace;
-}
+:root{--bg:#0b0304;--panel:#180609;--panel-2:#220a0e;--panel-3:#2b0d12;--line:rgba(255,92,92,.16);--line-strong:rgba(255,92,92,.34);--red:#e11d2a;--red-2:#ff3b46;--red-3:#ff6b73;--red-dark:#8c0f18;--red-deep:#4d070d;--gold:#ffc23c;--gold-2:#ffd97a;--green:#20d16a;--green-2:#4bf08f;--text:#f8ecee;--muted:#bb9a9e;--muted-2:#8d7175;--radius:16px;--radius-sm:10px;--shadow:0 20px 50px rgba(0,0,0,.6);--shadow-red:0 16px 40px rgba(225,29,42,.28);--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--mono:Consolas,ui-monospace,monospace}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;overflow-x:hidden}
 button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
 a{color:var(--red-3);text-decoration:none}
 .hidden{display:none !important}
-.mono{font-family:var(--mono)}
-.muted{color:var(--muted)}
-.small{font-size:.82rem}
-.tiny{font-size:.72rem}
-.center{text-align:center}
-.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}
-.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}
-.row{display:flex;align-items:center}
-.gap-8{gap:8px}.gap-12{gap:12px}
+.mono{font-family:var(--mono)}.muted{color:var(--muted)}.small{font-size:.82rem}.tiny{font-size:.72rem}.center{text-align:center}
+.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}
+.row{display:flex;align-items:center}.gap-8{gap:8px}.gap-12{gap:12px}
 code{font-family:var(--mono);font-size:.78rem;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px;color:var(--gold-2)}
-
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:var(--radius-sm);font-weight:700;font-size:.9rem;transition:.16s;white-space:nowrap}
 .btn:active{transform:scale(.975)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -44,28 +27,22 @@ code{font-family:var(--mono);font-size:.78rem;background:rgba(255,255,255,.07);p
 .btn.ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
 .btn.ghost:hover{background:rgba(255,255,255,.1)}
 .btn.danger{background:linear-gradient(135deg,#ff5a5a,#a10f18);color:#fff}
-.btn.block{width:100%}
-.btn.lg{padding:15px 28px;font-size:1rem;border-radius:12px}
-.btn.sm{padding:7px 13px;font-size:.78rem;border-radius:8px}
-
+.btn.block{width:100%}.btn.lg{padding:15px 28px;font-size:1rem;border-radius:12px}.btn.sm{padding:7px 13px;font-size:.78rem;border-radius:8px}
 .login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px}
 .login-card{width:min(420px,100%);background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line-strong);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.15rem;letter-spacing:-.03em}
 .brand-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,var(--red-2),var(--red-deep));box-shadow:0 8px 22px rgba(225,29,42,.45);font-size:1.05rem}
 .brand span.accent{color:var(--red-3)}
 .brand em{font-style:normal;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);border:1px solid rgba(255,194,60,.4);padding:2px 7px;border-radius:99px;margin-left:4px}
-
 .field{margin-bottom:16px}
 .field label{display:block;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:7px}
 .field input{width:100%;padding:13px 15px;border-radius:var(--radius-sm);background:rgba(0,0,0,.45);border:1px solid var(--line);color:var(--text);outline:none;transition:.18s}
 .field input:focus{border-color:var(--red-2);box-shadow:0 0 0 3px rgba(255,59,70,.16)}
 .field .hint{font-size:.75rem;color:var(--muted-2);margin-top:6px}
-
 .alert{padding:12px 15px;border-radius:var(--radius-sm);font-size:.85rem;border:1px solid;display:flex;gap:9px;align-items:flex-start}
 .alert.info{background:rgba(255,194,60,.09);border-color:rgba(255,194,60,.32);color:var(--gold-2)}
 .alert.ok{background:rgba(32,209,106,.09);border-color:rgba(32,209,106,.32);color:var(--green-2)}
 .alert.bad{background:rgba(255,90,90,.09);border-color:rgba(255,90,90,.32);color:#ff9b9b}
-
 .topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:rgba(11,3,4,.9);border-bottom:1px solid var(--line)}
 .topbar-inner{display:flex;align-items:center;gap:14px;padding:11px 0;width:min(1320px,96vw);margin-inline:auto;flex-wrap:wrap}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:8px}
@@ -77,27 +54,22 @@ code{font-family:var(--mono);font-size:.78rem;background:rgba(255,255,255,.07);p
 .topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .lock-chip{display:flex;align-items:center;gap:8px;padding:8px 15px;border-radius:99px;background:linear-gradient(135deg,rgba(255,194,60,.16),rgba(255,194,60,.05));border:1px solid rgba(255,194,60,.34);font-weight:800;font-size:.82rem;color:var(--gold-2)}
 .lock-chip.none{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--muted-2)}
-
 .wrap{width:min(1320px,96vw);margin-inline:auto;padding:26px 0 70px}
 .tab-panel{display:none}
 .tab-panel.active{display:block}
-
 .card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
 .card-title{display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:800;margin-bottom:16px}
 .card-title .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,92,92,.14);border:1px solid var(--line);font-size:.9rem}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat{background:linear-gradient(180deg,rgba(255,92,92,.07),rgba(255,92,92,.02));border:1px solid var(--line);border-radius:var(--radius);padding:20px 14px;text-align:center}
 .stat b{display:block;font-size:1.45rem;color:var(--gold-2);font-variant-numeric:tabular-nums;font-family:var(--mono)}
 .stat span{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-2)}
-
 .kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
 .kv:last-of-type{border-bottom:0}
 .kv span{color:var(--muted)}
 .kv b{font-family:var(--mono);color:var(--text)}
 .kv b.gold{color:var(--gold-2);font-size:1rem}
-
 .tbl-wrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:.86rem}
 thead{background:rgba(255,92,92,.09)}
@@ -105,65 +77,42 @@ th{padding:11px 13px;text-align:left;font-size:.7rem;text-transform:uppercase;le
 td{padding:11px 13px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}
 tbody tr:hover{background:rgba(255,255,255,.025)}
 td.actions{text-align:right}
-
 .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
 .badge.pending{background:rgba(255,194,60,.14);color:var(--gold-2);border:1px solid rgba(255,194,60,.35)}
 .badge.ok{background:rgba(32,209,106,.14);color:var(--green-2);border:1px solid rgba(32,209,106,.35)}
 .badge.no{background:rgba(255,90,90,.14);color:#ff8a8a;border:1px solid rgba(255,90,90,.35)}
-
 .hist-list{display:flex;flex-wrap:wrap;gap:7px;max-height:190px;overflow-y:auto}
 .hist-pill{padding:6px 13px;border-radius:99px;font-size:.76rem;font-weight:900;font-family:var(--mono);border:1px solid}
 .hist-pill.low{color:#ff8a8a;border-color:rgba(255,90,90,.4);background:rgba(255,90,90,.1)}
 .hist-pill.mid{color:var(--gold-2);border-color:rgba(255,194,60,.4);background:rgba(255,194,60,.1)}
 .hist-pill.high{color:var(--green-2);border-color:rgba(32,209,106,.4);background:rgba(32,209,106,.1)}
-
 #toasts{position:fixed;top:78px;right:18px;z-index:9999;display:flex;flex-direction:column;gap:9px;max-width:330px}
 .toast{padding:13px 17px;border-radius:11px;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,var(--panel-3),var(--panel));border:1px solid var(--line-strong);box-shadow:var(--shadow);display:flex;gap:9px;align-items:flex-start}
 .toast.ok{border-color:rgba(32,209,106,.5)}
 .toast.bad{border-color:rgba(255,90,90,.5)}
-
-@media(max-width:980px){
-  .grid2{grid-template-columns:1fr}
-  .stat-grid{grid-template-columns:repeat(2,1fr)}
-  .tabs{order:3;width:100%;margin-left:0}
-}
+@media(max-width:980px){.grid2{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.tabs{order:3;width:100%;margin-left:0}}
 </style>
 </head>
 <body>
 
 <div class="login-wrap" id="loginWrap">
   <div class="login-card">
-    <div class="brand mb-16">
-      <div class="brand-mark">✈</div>
-      <div>Aviator<span class="accent">KE</span><em>Admin</em></div>
-    </div>
+    <div class="brand mb-16"><div class="brand-mark">✈</div><div>Aviator<span class="accent">KE</span><em>Admin</em></div></div>
     <p class="small muted mb-24">Restricted area. Authorised access only.</p>
     <form id="loginForm" novalidate>
-      <div class="field">
-        <label for="admUser">Username</label>
-        <input id="admUser" type="text" placeholder="admin">
-      </div>
-      <div class="field">
-        <label for="admPass">Password</label>
-        <input id="admPass" type="password" placeholder="password">
-      </div>
+      <div class="field"><label for="admUser">Username</label><input id="admUser" type="text" placeholder="admin"></div>
+      <div class="field"><label for="admPass">Password</label><input id="admPass" type="password" placeholder="password"></div>
       <div class="alert bad hidden mb-16" id="loginErr">Invalid username or password.</div>
       <button class="btn primary block lg" type="submit">Sign In to Admin</button>
     </form>
-    <div class="alert info mt-16">
-      <span>🔑</span>
-      <span>Default login — username: <b>admin</b> · password: <b>Aviator@2025</b></span>
-    </div>
+    <div class="alert info mt-16"><span>🔑</span><span>Default login — username: <b>admin</b> · password: <b>Aviator@2025</b></span></div>
   </div>
 </div>
 
 <div id="app" class="hidden">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">✈</div>
-        <div>Aviator<span class="accent">KE</span><em>Admin</em></div>
-      </div>
+      <div class="brand"><div class="brand-mark">✈</div><div>Aviator<span class="accent">KE</span><em>Admin</em></div></div>
       <nav class="tabs">
         <button class="tab-btn active" data-tab="dash">Dashboard</button>
         <button class="tab-btn" data-tab="deposits">Deposits <span class="pill zero" id="pillDep">0</span></button>
@@ -180,6 +129,7 @@ td.actions{text-align:right}
   </header>
 
   <div class="wrap">
+    <div id="adminAlert" class="alert bad hidden mb-16"></div>
 
     <div class="tab-panel active" id="tab-dash">
       <h2 class="mb-16">Dashboard</h2>
@@ -189,7 +139,6 @@ td.actions{text-align:right}
         <div class="stat"><b id="stUsers">0</b><span>Registered Players</span></div>
         <div class="stat"><b id="stLiability">KSh 0</b><span>Total Player Balance</span></div>
       </div>
-
       <div class="grid2 mt-24">
         <div class="card">
           <div class="card-title"><span class="ico">📡</span> Live Round Snapshot</div>
@@ -200,11 +149,10 @@ td.actions{text-align:right}
           <div class="kv"><span>Bets in round</span><b id="dBets">—</b></div>
           <div class="kv"><span>Last update</span><b id="dAge">—</b></div>
         </div>
-
         <div class="card">
           <div class="card-title"><span class="ico">🎯</span> Next Round Crash Point</div>
-          <p class="small muted mb-16">This is the multiplier the next plane will crash at. Set it from the <b>Crash Control</b> tab.</p>
-          <div class="alert info" id="dCrashState">No crash point locked — rounds use the random range.</div>
+          <p class="small muted mb-16">Set the next crash multiplier from <b>Crash Control</b>.</p>
+          <div class="alert info" id="dCrashState">No crash point locked.</div>
           <div class="row gap-8 mt-16">
             <button class="btn primary" data-goto="crash">Open Crash Control</button>
             <button class="btn ghost" data-goto="deposits">Review Deposits</button>
@@ -221,7 +169,6 @@ td.actions{text-align:right}
           <button class="btn ghost sm" data-filter="all">All</button>
         </div>
       </div>
-      <div class="alert info mb-16"><span>ℹ️</span><span>Approving a deposit <b>credits the player's wallet instantly</b>.</span></div>
       <div class="card">
         <div class="tbl-wrap">
           <table>
@@ -240,7 +187,6 @@ td.actions{text-align:right}
           <button class="btn ghost sm" data-filter="all">All</button>
         </div>
       </div>
-      <div class="alert info mb-16"><span>ℹ️</span><span>The amount was already deducted from the player's balance when they requested it. <b>Rejecting refunds it automatically.</b></span></div>
       <div class="card">
         <div class="tbl-wrap">
           <table>
@@ -253,15 +199,13 @@ td.actions{text-align:right}
 
     <div class="tab-panel" id="tab-crash">
       <h2 class="mb-16">Crash Control</h2>
-
       <div class="grid2">
         <div class="card">
           <div class="card-title"><span class="ico">🎯</span> Lock the Next Crash Point</div>
-          <p class="small muted mb-16">Set the exact multiplier the <b>next</b> plane will crash at.</p>
           <div class="field">
             <label for="nextCrashInput">Crash multiplier</label>
             <input id="nextCrashInput" type="number" step="0.01" min="1.01" placeholder="e.g. 18.00">
-            <div class="hint">Must be greater than 1.00. Entering <b>18</b> means the plane crashes at <b>18.00x</b>.</div>
+            <div class="hint">Must be greater than 1.00.</div>
           </div>
           <div class="row gap-8">
             <button class="btn primary" id="btnSetCrash">Lock Crash Point</button>
@@ -290,28 +234,16 @@ td.actions{text-align:right}
         <div class="card">
           <div class="card-title"><span class="ico">⚙️</span> Auto Range, Timing &amp; Win Rate</div>
           <div class="row gap-12" style="align-items:flex-end;flex-wrap:wrap">
-            <div class="field" style="flex:1;min-width:110px;margin-bottom:0">
-              <label for="inAutoMin">Auto min</label>
-              <input id="inAutoMin" type="number" step="0.01" min="1.05">
-            </div>
-            <div class="field" style="flex:1;min-width:110px;margin-bottom:0">
-              <label for="inAutoMax">Auto max</label>
-              <input id="inAutoMax" type="number" step="0.01" min="1.20">
-            </div>
-            <div class="field" style="flex:1;min-width:110px;margin-bottom:0">
-              <label for="inCount">Countdown (s)</label>
-              <input id="inCount" type="number" step="1" min="3">
-            </div>
+            <div class="field" style="flex:1;min-width:110px;margin-bottom:0"><label for="inAutoMin">Auto min</label><input id="inAutoMin" type="number" step="0.01" min="1.05"></div>
+            <div class="field" style="flex:1;min-width:110px;margin-bottom:0"><label for="inAutoMax">Auto max</label><input id="inAutoMax" type="number" step="0.01" min="1.20"></div>
+            <div class="field" style="flex:1;min-width:110px;margin-bottom:0"><label for="inCount">Countdown (s)</label><input id="inCount" type="number" step="1" min="3"></div>
           </div>
-
           <div class="field mt-16" style="margin-bottom:0">
             <label for="inWinRate">Player Win Rate (%)</label>
             <input id="inWinRate" type="number" step="1" min="0" max="100" placeholder="30">
             <div class="hint">Default 30%. Used when players have an active auto-cashout.</div>
           </div>
-
           <button class="btn primary mt-16" id="btnSaveRange">Save Settings</button>
-          <p class="tiny muted mt-8">The auto range is used when no crash point is locked. The countdown applies from the next round.</p>
         </div>
 
         <div class="card">
@@ -332,7 +264,6 @@ td.actions{text-align:right}
         </div>
       </div>
     </div>
-
   </div>
 </div>
 
@@ -373,17 +304,8 @@ td.actions{text-align:right}
   var CRASH_HOLD_MS = 4200;
 
   function $(id) { return document.getElementById(id); }
-  function readLocal(k, f) {
-    try { var r = localStorage.getItem(k); return r === null ? f : JSON.parse(r); }
-    catch (e) { return f; }
-  }
-  function writeLocal(k, v) {
-    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
-  }
   function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
   function money(n) {
     return 'KSh ' + (Number(n) || 0).toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -415,24 +337,24 @@ td.actions{text-align:right}
     var root = $('toasts'); if (!root) return;
     var el = document.createElement('div');
     el.className = 'toast ' + (type || '');
-    var icon = type === 'ok' ? '✅' : type === 'bad' ? '⚠️' : 'ℹ️';
-    el.innerHTML = '<span>' + icon + '</span><span>' + esc(msg) + '</span>';
+    el.innerHTML = '<span>' + (type === 'ok' ? '✅' : type === 'bad' ? '⚠️' : 'ℹ️') + '</span><span>' + esc(msg) + '</span>';
     root.appendChild(el);
-    setTimeout(function () { el.remove(); }, 3400);
+    setTimeout(function () { el.remove(); }, 3600);
   }
-
-  window.addEventListener('error', function (ev) {
-    try { toast('Script error: ' + ev.message, 'bad'); } catch (e) {}
-  });
+  function showAdminAlert(msg) {
+    var b = $('adminAlert');
+    if (!b) return;
+    if (!msg) { b.classList.add('hidden'); return; }
+    b.textContent = msg;
+    b.classList.remove('hidden');
+  }
 
   /* ---------------- LOGIN ---------------- */
   var authedFlag = false;
   var failCount = 0, lockUntil = 0;
-
   function safeSessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function safeSessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function safeSessionRemove(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
-
   function isAuthed() { return authedFlag || safeSessionGet(AUTH_KEY) === '1'; }
 
   function doLogin(e) {
@@ -458,7 +380,6 @@ td.actions{text-align:right}
       $('loginErr').classList.remove('hidden');
     }
   }
-
   $('loginForm').addEventListener('submit', doLogin);
 
   function showApp() {
@@ -478,26 +399,10 @@ td.actions{text-align:right}
     $('admPass').value = '';
   });
 
-  /* ---------------- DATA STATE ---------------- */
-  var users = {};
-  var deposits = [];
-  var withdrawals = [];
-  var historyArr = [];
-  var liveRound = null;
-  var allBets = {};
-  var adminCfg = {
-    nextCrash: null,
-    autoMin: 1.2,
-    autoMax: 12,
-    countdown: 10,
-    paused: false,
-    forceRound: 0,
-    winRate: 30
-  };
-  var listenersBound = false;
-  var currentTab = 'dash';
-  var depFilter = 'pending';
-  var wdFilter = 'pending';
+  /* ---------------- DATA ---------------- */
+  var users = {}, deposits = [], withdrawals = [], historyArr = [], liveRound = null, allBets = {};
+  var adminCfg = { nextCrash: null, autoMin: 1.2, autoMax: 12, countdown: 10, paused: false, forceRound: 0, winRate: 30 };
+  var listenersBound = false, currentTab = 'dash', depFilter = 'pending', wdFilter = 'pending';
 
   function bindFirebaseListeners() {
     if (listenersBound) return;
@@ -505,8 +410,11 @@ td.actions{text-align:right}
 
     db.ref('users').on('value', function (s) {
       users = s.val() || {};
+      showAdminAlert('');
       renderDash(); renderPlayers();
-    }, function (err) { toast('DB error: ' + err.message, 'bad'); });
+    }, function (err) {
+      showAdminAlert('Firebase read error: ' + err.message + ' — Publish open/test rules in Realtime Database.');
+    });
 
     db.ref('deposits').on('value', function (s) {
       deposits = [];
@@ -522,9 +430,7 @@ td.actions{text-align:right}
       renderWithdrawals(); renderDash();
     });
 
-    db.ref('bets').on('value', function (s) {
-      allBets = s.val() || {};
-    });
+    db.ref('bets').on('value', function (s) { allBets = s.val() || {}; });
 
     db.ref('history').limitToLast(60).on('value', function (s) {
       historyArr = [];
@@ -535,8 +441,7 @@ td.actions{text-align:right}
 
     db.ref('config/admin').on('value', function (s) {
       if (s.val()) adminCfg = Object.assign(adminCfg, s.val());
-      renderCrashInfo();
-      updatePauseBtn();
+      renderCrashInfo(); updatePauseBtn(); renderLiveSnapshot();
     });
 
     db.ref('live/round').on('value', function (s) {
@@ -548,17 +453,15 @@ td.actions{text-align:right}
   function updateCfg(patch) {
     var next = Object.assign({}, adminCfg, patch);
     adminCfg = next;
-    return db.ref('config/admin').update(patch);
+    return db.ref('config/admin').update(patch).catch(function (err) {
+      showAdminAlert('Write failed: ' + err.message + ' — Check Realtime Database rules.');
+      toast('Write failed: ' + err.message, 'bad');
+    });
   }
 
-  /* ---------------- ROUND ENGINE ---------------- */
+  /* ---------------- ENGINE ---------------- */
   var engineTimers = { count: null, flight: null, hold: null, retry: null };
-  var engineRunning = false;
-  var roundId = 0;
-  var currentTarget = 1.2;
-  var flightStartedAt = 0;
-  var phase = 'idle';
-  var pausedRetry = false;
+  var engineRunning = false, roundId = 0, currentTarget = 1.2, flightStartedAt = 0, phase = 'idle';
 
   function clearEngineTimers() {
     if (engineTimers.count) { clearInterval(engineTimers.count); engineTimers.count = null; }
@@ -566,23 +469,27 @@ td.actions{text-align:right}
     if (engineTimers.hold) { clearTimeout(engineTimers.hold); engineTimers.hold = null; }
     if (engineTimers.retry) { clearTimeout(engineTimers.retry); engineTimers.retry = null; }
   }
-
-  function stopEngine() {
-    engineRunning = false;
-    clearEngineTimers();
-  }
+  function stopEngine() { engineRunning = false; clearEngineTimers(); }
 
   function startEngine() {
     if (engineRunning) return;
     engineRunning = true;
-    // seed roundId from existing live/history
-    db.ref('live/round').once('value', function (s) {
+    var started = false;
+    function begin() {
+      if (started) return;
+      started = true;
+      startWaiting();
+    }
+    db.ref('live/round').once('value').then(function (s) {
       var v = s.val();
       if (v && v.roundId) roundId = Number(v.roundId) || 0;
       var maxHist = 0;
       historyArr.forEach(function (h) { if (Number(h.roundId) > maxHist) maxHist = Number(h.roundId); });
       if (maxHist > roundId) roundId = maxHist;
-      startWaiting();
+      begin();
+    }).catch(function (err) {
+      showAdminAlert('Firebase error: ' + err.message + ' — Publish rules in Realtime Database.');
+      begin();
     });
   }
 
@@ -590,10 +497,7 @@ td.actions{text-align:right}
     var out = [];
     Object.keys(allBets).forEach(function (k) {
       var b = allBets[k];
-      if (b && Number(b.roundId) === Number(id)) {
-        b._key = k;
-        out.push(b);
-      }
+      if (b && Number(b.roundId) === Number(id)) { b._key = k; out.push(b); }
     });
     return out;
   }
@@ -637,28 +541,21 @@ td.actions{text-align:right}
 
   function writeLive(data) {
     data.updatedAt = now();
-    return db.ref('live/round').update(data);
+    return db.ref('live/round').update(data).catch(function (err) {
+      showAdminAlert('Write failed: ' + err.message + ' — Check Realtime Database rules.');
+    });
   }
 
   function startWaiting() {
     if (!engineRunning) return;
     clearEngineTimers();
     phase = 'waiting';
-    pausedRetry = false;
     roundId += 1;
     var cfg = adminCfg;
     var count = Math.max(3, Number(cfg.countdown) || 10);
-    currentTarget = 0;
-    flightStartedAt = 0;
+    currentTarget = 0; flightStartedAt = 0;
 
-    writeLive({
-      phase: 'waiting',
-      roundId: roundId,
-      countdown: count,
-      multiplier: 1,
-      startedAt: 0,
-      target: 0
-    });
+    writeLive({ phase: 'waiting', roundId: roundId, countdown: count, multiplier: 1, startedAt: 0, target: 0 });
 
     var left = count;
     engineTimers.count = setInterval(function () {
@@ -676,7 +573,6 @@ td.actions{text-align:right}
     if (!engineRunning) return;
     var cfg = adminCfg;
     if (cfg.paused) {
-      pausedRetry = true;
       writeLive({ phase: 'waiting', roundId: roundId, countdown: 0, multiplier: 1, startedAt: 0, target: 0 });
       engineTimers.retry = setTimeout(function () {
         if (!engineRunning) return;
@@ -690,14 +586,7 @@ td.actions{text-align:right}
     currentTarget = pickTarget(roundId);
     flightStartedAt = now();
 
-    writeLive({
-      phase: 'flying',
-      roundId: roundId,
-      countdown: 0,
-      multiplier: 1,
-      startedAt: flightStartedAt,
-      target: currentTarget
-    });
+    writeLive({ phase: 'flying', roundId: roundId, countdown: 0, multiplier: 1, startedAt: flightStartedAt, target: currentTarget });
 
     engineTimers.flight = setInterval(function () {
       if (!engineRunning || phase !== 'flying') return;
@@ -705,26 +594,14 @@ td.actions{text-align:right}
       if (elapsed < 0) elapsed = 0;
       var m = Math.exp(GROWTH * elapsed);
 
-      // check force crash
       if (Number(adminCfg.forceRound) === Number(roundId)) {
         updateCfg({ forceRound: 0 });
         crashRound(Math.max(1.01, Math.round(m * 100) / 100));
         return;
       }
+      if (m >= currentTarget) { crashRound(currentTarget); return; }
 
-      if (m >= currentTarget) {
-        crashRound(currentTarget);
-        return;
-      }
-
-      writeLive({
-        phase: 'flying',
-        roundId: roundId,
-        countdown: 0,
-        multiplier: Math.round(m * 100) / 100,
-        startedAt: flightStartedAt,
-        target: currentTarget
-      });
+      writeLive({ phase: 'flying', roundId: roundId, countdown: 0, multiplier: Math.round(m * 100) / 100, startedAt: flightStartedAt, target: currentTarget });
     }, 250);
   }
 
@@ -732,43 +609,25 @@ td.actions{text-align:right}
     if (engineTimers.flight) { clearInterval(engineTimers.flight); engineTimers.flight = null; }
     phase = 'crashed';
     var finalM = Math.round((Number(atValue) || 1) * 100) / 100;
-    writeLive({
-      phase: 'crashed',
-      roundId: roundId,
-      countdown: 0,
-      multiplier: finalM,
-      startedAt: flightStartedAt,
-      target: finalM
-    });
-
-    db.ref('history').push({
-      m: finalM,
-      at: now(),
-      roundId: roundId
-    });
-
+    writeLive({ phase: 'crashed', roundId: roundId, countdown: 0, multiplier: finalM, startedAt: flightStartedAt, target: finalM });
+    db.ref('history').push({ m: finalM, at: now(), roundId: roundId });
     engineTimers.hold = setTimeout(function () {
       if (!engineRunning) return;
       startWaiting();
     }, CRASH_HOLD_MS);
   }
 
-  /* ---------------- RENDER DASHBOARD ---------------- */
+  /* ---------------- RENDER ---------------- */
   function renderDash() {
-    var depArr = deposits;
-    var wdArr = withdrawals;
+    var pendDep = deposits.filter(function (d) { return d.status === 'pending'; }).length;
+    var pendWd = withdrawals.filter(function (w) { return w.status === 'pending'; }).length;
     var userArr = Object.keys(users).map(function (k) { return users[k]; });
-
-    var pendDep = depArr.filter(function (d) { return d.status === 'pending'; }).length;
-    var pendWd = wdArr.filter(function (w) { return w.status === 'pending'; }).length;
 
     $('stPendDep').textContent = pendDep;
     $('stPendWd').textContent = pendWd;
     $('stUsers').textContent = userArr.length;
-
     var total = userArr.reduce(function (s, u) { return s + (Number(u.balance) || 0); }, 0);
     $('stLiability').textContent = money(total);
-
     $('pillDep').textContent = pendDep;
     $('pillDep').classList.toggle('zero', pendDep === 0);
     $('pillWd').textContent = pendWd;
@@ -787,7 +646,7 @@ td.actions{text-align:right}
       $('lockChip').textContent = 'Next crash: ' + locked.toFixed(2) + 'x';
     } else {
       stateEl.className = 'alert info mt-16';
-      stateEl.innerHTML = '<span>ℹ️</span><span>No crash point locked — random range (' + Number(adminCfg.autoMin).toFixed(2) + 'x – ' + Number(adminCfg.autoMax).toFixed(2) + 'x).</span>';
+      stateEl.innerHTML = '<span>ℹ️</span><span>No crash point locked — random (' + Number(adminCfg.autoMin).toFixed(2) + 'x – ' + Number(adminCfg.autoMax).toFixed(2) + 'x).</span>';
       $('lockChip').className = 'lock-chip none';
       $('lockChip').textContent = 'No crash locked';
     }
@@ -798,13 +657,12 @@ td.actions{text-align:right}
       dcs.innerHTML = '<span>🔒</span><span>Next plane crashes at <b>' + locked.toFixed(2) + 'x</b></span>';
     } else {
       dcs.className = 'alert info';
-      dcs.innerHTML = '<span>ℹ️</span><span>No crash point locked — using random range.</span>';
+      dcs.innerHTML = '<span>ℹ️</span><span>No crash point locked — random range.</span>';
     }
 
     if (live) {
       var phaseTxt = live.phase === 'flying' ? 'FLYING' : live.phase === 'crashed' ? 'CRASHED' : 'WAITING';
       var betsCount = getRoundBets(live.roundId).length;
-
       $('lvPhase').textContent = phaseTxt;
       $('lvRound').textContent = '#' + live.roundId;
       $('lvMult').textContent = (Number(live.multiplier) || 1).toFixed(2) + 'x';
@@ -812,7 +670,6 @@ td.actions{text-align:right}
       $('lvCount').textContent = live.phase === 'waiting' ? (live.countdown || 0) + 's' : '—';
       $('lvBets').textContent = betsCount;
       $('lvAge').textContent = ago(live.updatedAt || live.at || Date.now());
-
       $('dPhase').textContent = phaseTxt;
       $('dRound').textContent = '#' + live.roundId;
       $('dMult').textContent = (Number(live.multiplier) || 1).toFixed(2) + 'x';
@@ -820,9 +677,7 @@ td.actions{text-align:right}
       $('dBets').textContent = betsCount;
       $('dAge').textContent = ago(live.updatedAt || live.at || Date.now());
     } else {
-      ['lvPhase','lvRound','lvMult','lvTarget','lvCount','lvBets','lvAge','dPhase','dRound','dMult','dTarget','dBets','dAge'].forEach(function (id) {
-        $(id).textContent = '—';
-      });
+      ['lvPhase','lvRound','lvMult','lvTarget','lvCount','lvBets','lvAge','dPhase','dRound','dMult','dTarget','dBets','dAge'].forEach(function (id) { $(id).textContent = '—'; });
     }
   }
 
@@ -840,10 +695,7 @@ td.actions{text-align:right}
 
   function renderHistoryList() {
     var hl = $('histList');
-    if (!historyArr.length) {
-      hl.innerHTML = '<span class="small muted">No rounds recorded yet.</span>';
-      return;
-    }
+    if (!historyArr.length) { hl.innerHTML = '<span class="small muted">No rounds recorded yet.</span>'; return; }
     hl.innerHTML = historyArr.slice().reverse().map(function (h) {
       var v = Number(h.m) || 0;
       var cls = v >= 10 ? 'high' : v >= 2 ? 'mid' : 'low';
@@ -851,31 +703,16 @@ td.actions{text-align:right}
     }).join('');
   }
 
-  /* ---------------- DEPOSITS ---------------- */
   function renderDeposits() {
-    var rows = depFilter === 'pending'
-      ? deposits.filter(function (d) { return d.status === 'pending'; })
-      : deposits;
+    var rows = depFilter === 'pending' ? deposits.filter(function (d) { return d.status === 'pending'; }) : deposits;
     var body = $('depBody');
-    if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="7" class="center muted">' + (depFilter === 'pending' ? 'No pending deposits.' : 'No deposits yet.') + '</td></tr>';
-      return;
-    }
+    if (!rows.length) { body.innerHTML = '<tr><td colspan="7" class="center muted">' + (depFilter === 'pending' ? 'No pending deposits.' : 'No deposits yet.') + '</td></tr>'; return; }
     body.innerHTML = rows.map(function (d) {
       var cls = d.status === 'approved' ? 'ok' : d.status === 'rejected' ? 'no' : 'pending';
       var actions = d.status === 'pending'
-        ? '<button class="btn green sm" data-approve-dep="' + esc(d._key) + '">Approve</button> ' +
-          '<button class="btn danger sm" data-reject-dep="' + esc(d._key) + '">Reject</button>'
+        ? '<button class="btn green sm" data-approve-dep="' + esc(d._key) + '">Approve</button> <button class="btn danger sm" data-reject-dep="' + esc(d._key) + '">Reject</button>'
         : '<span class="muted small">—</span>';
-      return '<tr>' +
-        '<td class="small muted">' + dateStr(d.createdAt) + '</td>' +
-        '<td>' + esc(d.name || '—') + '</td>' +
-        '<td class="mono small">' + esc(formatPhone(d.phone)) + '</td>' +
-        '<td class="mono">' + money(d.amount) + '</td>' +
-        '<td class="mono small">' + esc(d.code || '—') + '</td>' +
-        '<td><span class="badge ' + cls + '">' + esc(d.status) + '</span></td>' +
-        '<td class="actions">' + actions + '</td>' +
-        '</tr>';
+      return '<tr><td class="small muted">' + dateStr(d.createdAt) + '</td><td>' + esc(d.name || '—') + '</td><td class="mono small">' + esc(formatPhone(d.phone)) + '</td><td class="mono">' + money(d.amount) + '</td><td class="mono small">' + esc(d.code || '—') + '</td><td><span class="badge ' + cls + '">' + esc(d.status) + '</span></td><td class="actions">' + actions + '</td></tr>';
     }).join('');
   }
 
@@ -891,7 +728,6 @@ td.actions{text-align:right}
     if (!d) { toast('Deposit not found.', 'bad'); return; }
     if (d.status !== 'pending') { toast('Already processed.', 'bad'); return; }
     if (!confirm('APPROVE deposit of ' + money(d.amount) + ' for ' + (d.name || 'player') + '?')) return;
-
     var id = d.userId || normalizePhone(d.phone);
     creditUser(id, d.amount).then(function (ok) {
       db.ref('deposits/' + key).update({ status: 'approved', approvedAt: Date.now() }).then(function () {
@@ -905,35 +741,19 @@ td.actions{text-align:right}
     if (!d) { toast('Deposit not found.', 'bad'); return; }
     if (d.status !== 'pending') { toast('Already processed.', 'bad'); return; }
     if (!confirm('REJECT deposit of ' + money(d.amount) + '?')) return;
-    db.ref('deposits/' + key).update({ status: 'rejected', rejectedAt: Date.now() }).then(function () {
-      toast('Deposit rejected.', 'ok');
-    });
+    db.ref('deposits/' + key).update({ status: 'rejected', rejectedAt: Date.now() }).then(function () { toast('Deposit rejected.', 'ok'); });
   }
 
-  /* ---------------- WITHDRAWALS ---------------- */
   function renderWithdrawals() {
-    var rows = wdFilter === 'pending'
-      ? withdrawals.filter(function (w) { return w.status === 'pending'; })
-      : withdrawals;
+    var rows = wdFilter === 'pending' ? withdrawals.filter(function (w) { return w.status === 'pending'; }) : withdrawals;
     var body = $('wdBody');
-    if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="6" class="center muted">' + (wdFilter === 'pending' ? 'No pending withdrawals.' : 'No withdrawals yet.') + '</td></tr>';
-      return;
-    }
+    if (!rows.length) { body.innerHTML = '<tr><td colspan="6" class="center muted">' + (wdFilter === 'pending' ? 'No pending withdrawals.' : 'No withdrawals yet.') + '</td></tr>'; return; }
     body.innerHTML = rows.map(function (w) {
       var cls = w.status === 'approved' ? 'ok' : w.status === 'rejected' ? 'no' : 'pending';
       var actions = w.status === 'pending'
-        ? '<button class="btn green sm" data-approve-wd="' + esc(w._key) + '">Approve</button> ' +
-          '<button class="btn danger sm" data-reject-wd="' + esc(w._key) + '">Reject</button>'
+        ? '<button class="btn green sm" data-approve-wd="' + esc(w._key) + '">Approve</button> <button class="btn danger sm" data-reject-wd="' + esc(w._key) + '">Reject</button>'
         : '<span class="muted small">—</span>';
-      return '<tr>' +
-        '<td class="small muted">' + dateStr(w.createdAt) + '</td>' +
-        '<td>' + esc(w.name || '—') + '</td>' +
-        '<td class="mono small">' + esc(formatPhone(w.phone)) + '</td>' +
-        '<td class="mono">' + money(w.amount) + '</td>' +
-        '<td><span class="badge ' + cls + '">' + esc(w.status) + '</span></td>' +
-        '<td class="actions">' + actions + '</td>' +
-        '</tr>';
+      return '<tr><td class="small muted">' + dateStr(w.createdAt) + '</td><td>' + esc(w.name || '—') + '</td><td class="mono small">' + esc(formatPhone(w.phone)) + '</td><td class="mono">' + money(w.amount) + '</td><td><span class="badge ' + cls + '">' + esc(w.status) + '</span></td><td class="actions">' + actions + '</td></tr>';
     }).join('');
   }
 
@@ -942,9 +762,7 @@ td.actions{text-align:right}
     if (!w) { toast('Withdrawal not found.', 'bad'); return; }
     if (w.status !== 'pending') { toast('Already processed.', 'bad'); return; }
     if (!confirm('APPROVE withdrawal of ' + money(w.amount) + ' to ' + formatPhone(w.phone) + '?\n\nConfirm only after paying via M-Pesa.')) return;
-    db.ref('withdrawals/' + key).update({ status: 'approved', approvedAt: Date.now() }).then(function () {
-      toast('Withdrawal approved.', 'ok');
-    });
+    db.ref('withdrawals/' + key).update({ status: 'approved', approvedAt: Date.now() }).then(function () { toast('Withdrawal approved.', 'ok'); });
   }
 
   function rejectWithdrawal(key) {
@@ -952,7 +770,6 @@ td.actions{text-align:right}
     if (!w) { toast('Withdrawal not found.', 'bad'); return; }
     if (w.status !== 'pending') { toast('Already processed.', 'bad'); return; }
     if (!confirm('REJECT withdrawal of ' + money(w.amount) + ' and refund player?')) return;
-
     var id = w.userId || normalizePhone(w.phone);
     creditUser(id, w.amount).then(function (ok) {
       db.ref('withdrawals/' + key).update({ status: 'rejected', rejectedAt: Date.now() }).then(function () {
@@ -961,42 +778,26 @@ td.actions{text-align:right}
     });
   }
 
-  /* ---------------- PLAYERS ---------------- */
   function renderPlayers() {
     var list = Object.keys(users).map(function (k) { var u = users[k]; u._phone = k; return u; });
     list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
     var body = $('playersBody');
-    if (!list.length) {
-      body.innerHTML = '<tr><td colspan="7" class="center muted">No players registered yet.</td></tr>';
-      return;
-    }
+    if (!list.length) { body.innerHTML = '<tr><td colspan="7" class="center muted">No players registered yet.</td></tr>'; return; }
     body.innerHTML = list.map(function (u) {
-      var online = u.online ? '<span class="badge ok">Online</span>' : '<span class="badge no">Offline</span>';
-      return '<tr>' +
-        '<td>' + esc(u.name || '—') + '</td>' +
-        '<td class="mono small">' + esc(formatPhone(u.phone || u._phone)) + '</td>' +
-        '<td class="small muted">' + esc(u.email || '—') + '</td>' +
-        '<td class="mono">' + money(u.balance) + '</td>' +
-        '<td>' + online + '</td>' +
-        '<td class="small muted">' + (u.createdAt ? new Date(u.createdAt).toLocaleDateString('en-GB') : '—') + '</td>' +
-        '<td class="actions"><button class="btn ghost sm" data-adjust="' + esc(u.phone || u._phone) + '">Adjust</button></td>' +
-        '</tr>';
+      var online = (u.online && (Date.now() - (u.lastSeen || u.createdAt || 0) < 60000));
+      var status = online ? '<span class="badge ok">Online</span>' : '<span class="badge no">Offline</span>';
+      return '<tr><td>' + esc(u.name || '—') + '</td><td class="mono small">' + esc(formatPhone(u.phone || u._phone)) + '</td><td class="small muted">' + esc(u.email || '—') + '</td><td class="mono">' + money(u.balance) + '</td><td>' + status + '</td><td class="small muted">' + (u.createdAt ? new Date(u.createdAt).toLocaleDateString('en-GB') : '—') + '</td><td class="actions"><button class="btn ghost sm" data-adjust="' + esc(u.phone || u._phone) + '">Adjust</button></td></tr>';
     }).join('');
   }
 
-  /* ---------------- CLICK EVENTS ---------------- */
   document.querySelectorAll('.tab-btn').forEach(function (b) {
     b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
   });
 
   function switchTab(t) {
     currentTab = t;
-    document.querySelectorAll('.tab-btn').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-tab') === t);
-    });
-    document.querySelectorAll('.tab-panel').forEach(function (p) {
-      p.classList.toggle('active', p.id === 'tab-' + t);
-    });
+    document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === t); });
+    document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'tab-' + t); });
     if (t === 'deposits') renderDeposits();
     if (t === 'withdrawals') renderWithdrawals();
     if (t === 'players') renderPlayers();
@@ -1007,7 +808,6 @@ td.actions{text-align:right}
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-goto]');
     if (g) { switchTab(g.getAttribute('data-goto')); return; }
-
     var f = e.target.closest('[data-filter]');
     if (f) {
       var filter = f.getAttribute('data-filter');
@@ -1015,33 +815,19 @@ td.actions{text-align:right}
       if (currentTab === 'withdrawals') { wdFilter = filter; renderWithdrawals(); }
       return;
     }
-
-    var ad = e.target.closest('[data-approve-dep]');
-    if (ad) { approveDeposit(ad.getAttribute('data-approve-dep')); return; }
-
-    var rd = e.target.closest('[data-reject-dep]');
-    if (rd) { rejectDeposit(rd.getAttribute('data-reject-dep')); return; }
-
-    var aw = e.target.closest('[data-approve-wd]');
-    if (aw) { approveWithdrawal(aw.getAttribute('data-approve-wd')); return; }
-
-    var rw = e.target.closest('[data-reject-wd]');
-    if (rw) { rejectWithdrawal(rw.getAttribute('data-reject-wd')); return; }
-
+    var ad = e.target.closest('[data-approve-dep]'); if (ad) { approveDeposit(ad.getAttribute('data-approve-dep')); return; }
+    var rd = e.target.closest('[data-reject-dep]'); if (rd) { rejectDeposit(rd.getAttribute('data-reject-dep')); return; }
+    var aw = e.target.closest('[data-approve-wd]'); if (aw) { approveWithdrawal(aw.getAttribute('data-approve-wd')); return; }
+    var rw = e.target.closest('[data-reject-wd]'); if (rw) { rejectWithdrawal(rw.getAttribute('data-reject-wd')); return; }
     var adj = e.target.closest('[data-adjust]');
     if (adj) {
       var phone = adj.getAttribute('data-adjust');
-      var usr = users[phone];
-      if (!usr) return;
-      var raw = prompt('Adjust balance for ' + (usr.name || phone) +
-        '\nCurrent balance: ' + money(usr.balance) +
-        '\n\nEnter amount to ADD (use minus sign to subtract):', '0');
+      var usr = users[phone]; if (!usr) return;
+      var raw = prompt('Adjust balance for ' + (usr.name || phone) + '\nCurrent balance: ' + money(usr.balance) + '\n\nEnter amount to ADD (use minus to subtract):', '0');
       if (raw === null) return;
       var amt = Number(raw);
       if (!amt || isNaN(amt)) { toast('Invalid amount.', 'bad'); return; }
-      creditUser(phone, amt).then(function (ok) {
-        toast(ok ? 'Balance updated.' : 'Failed to update.', ok ? 'ok' : 'bad');
-      });
+      creditUser(phone, amt).then(function (ok) { toast(ok ? 'Balance updated.' : 'Failed to update.', ok ? 'ok' : 'bad'); });
     }
   });
 
@@ -1060,19 +846,12 @@ td.actions{text-align:right}
   });
 
   $('btnSaveRange').addEventListener('click', function () {
-    var min = Number($('inAutoMin').value);
-    var max = Number($('inAutoMax').value);
-    var cd = Number($('inCount').value);
-    var wr = Number($('inWinRate').value);
-
+    var min = Number($('inAutoMin').value), max = Number($('inAutoMax').value), cd = Number($('inCount').value), wr = Number($('inWinRate').value);
     if (!min || min < 1.05) { toast('Auto min must be at least 1.05.', 'bad'); return; }
     if (!max || max <= min) { toast('Auto max must be greater than auto min.', 'bad'); return; }
     if (!cd || cd < 3) { toast('Countdown must be at least 3 seconds.', 'bad'); return; }
     if (isNaN(wr) || wr < 0 || wr > 100) { toast('Win rate must be 0–100.', 'bad'); return; }
-
-    updateCfg({ autoMin: min, autoMax: max, countdown: Math.round(cd), winRate: Math.round(wr) }).then(function () {
-      toast('Settings saved.', 'ok');
-    });
+    updateCfg({ autoMin: min, autoMax: max, countdown: Math.round(cd), winRate: Math.round(wr) }).then(function () { toast('Settings saved.', 'ok'); });
   });
 
   $('btnForce').addEventListener('click', function () {
@@ -1086,9 +865,7 @@ td.actions{text-align:right}
 
   $('btnPause').addEventListener('click', function () {
     var next = !adminCfg.paused;
-    updateCfg({ paused: next }).then(function () {
-      toast(next ? 'Game paused.' : 'Game resumed.', 'ok');
-    });
+    updateCfg({ paused: next }).then(function () { toast(next ? 'Game paused.' : 'Game resumed.', 'ok'); });
   });
 
   $('btnRefresh').addEventListener('click', function () {
@@ -1096,13 +873,9 @@ td.actions{text-align:right}
     toast('Refreshed.', 'ok');
   });
 
-  setInterval(function () {
-    if (!isAuthed()) return;
-    if (liveRound) renderLiveSnapshot();
-  }, 1500);
+  setInterval(function () { if (isAuthed() && liveRound) renderLiveSnapshot(); }, 1500);
 
   if (isAuthed()) showApp();
-
 })();
 </script>
 </body>
